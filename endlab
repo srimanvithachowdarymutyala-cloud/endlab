@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Student Registration Form</title>
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        padding: 20px;
+        background-color: #f2f2f2;
+    }
+    .form-step {
+        display: none;
+        background-color: #fff;
+        padding: 20px;
+        border-radius: 8px;
+        max-width: 400px;
+        margin: auto;
+        box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+    .form-step.active {
+        display: block;
+    }
+    input[type="text"], input[type="email"] {
+        width: 100%;
+        padding: 8px;
+        margin: 10px 0;
+        border-radius: 4px;
+        border: 1px solid #ccc;
+    }
+    button {
+        padding: 10px 20px;
+        margin: 10px 5px 0 0;
+        border: none;
+        border-radius: 4px;
+        background-color: #4CAF50;
+        color: white;
+        cursor: pointer;
+    }
+    button:hover {
+        background-color: #45a049;
+    }
+</style>
+</head>
+<body>
+
+<h2>Student Registration Form</h2>
+
+<form id="studentForm">
+    <!-- Step 1 -->
+    <div class="form-step active" id="step1">
+        <label for="name">Name:</label>
+        <input type="text" id="name" required placeholder="Enter your name">
+
+        <label for="email">Email:</label>
+        <input type="email" id="email" required placeholder="Enter your email">
+
+        <button type="button" onclick="nextStep()">Next</button>
+    </div>
+
+    <!-- Step 2 -->
+    <div class="form-step" id="step2">
+        <h3>Summary</h3>
+        <p><strong>Name:</strong> <span id="displayName"></span></p>
+        <p><strong>Email:</strong> <span id="displayEmail"></span></p>
+
+        <button type="button" onclick="prevStep()">Back</button>
+        <button type="submit">Submit</button>
+    </div>
+</form>
+
+<script>
+let currentStep = 1;
+
+function nextStep() {
+    const name = document.getElementById('name').value.trim();
+    const email = document.getElementById('email').value.trim();
+
+    if(name === '' || email === '') {
+        alert("Please fill all fields.");
+        return;
+    }
+
+    document.getElementById('displayName').textContent = name;
+    document.getElementById('displayEmail').textContent = email;
+
+    document.getElementById('step1').classList.remove('active');
+    document.getElementById('step2').classList.add('active');
+    currentStep = 2;
+}
+
+function prevStep() {
+    document.getElementById('step2').classList.remove('active');
+    document.getElementById('step1').classList.add('active');
+    currentStep = 1;
+}
+
+// Optional: handle form submit
+document.getElementById('studentForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    alert("Form submitted successfully!");
+    this.reset();
+    prevStep();
+});
+</script>
+
+</body>
+</html>
